@@ -1,5 +1,8 @@
    <!-- ========================= hero-5 start ========================= -->
-     <section id="home" class="hero-section-wrapper-5">
+ 
+   <app-header></app-header>
+   
+   <section id="home" class="hero-section-wrapper-5">
    
    <div class="hero-section hero-style-5 img-bg" style="background-image: url('assets/img/hero/hero-5/hero-bg.svg')">
         <div class="container">
@@ -106,3 +109,11 @@
       </div>
     </section>
     <!-- ========================= clients-logo end ========================= -->
+<p>count : {{count()}}</p>
+ <button (click)="increment()"> Add </button> 
+
+ <button (click)="reset()">Reset </button>
+<p>Total courses :{{courses().length}}</p>
+
+<app-footer>
+</app-footer>

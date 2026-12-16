@@ -1,5 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Course, Courses } from '../../Pages/courses/courses';
+import { Course } from '../../Core/Services/course-service';
+
 
 
 @Pipe({

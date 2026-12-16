@@ -1,160 +1,30 @@
-   <section id="feature" class="feature-section feature-style-5">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-8">
-            <div class="section-title text-center mb-60">
-              <h3 class="mb-15 wow fadeInUp" data-wow-delay=".2s">Specializing In</h3>
-              <p class="wow fadeInUp" data-wow-delay=".4s">Stop wasting time and money designing and managing a website that doesn’t get results. Happiness guaranteed!</p>
-            </div>
-          </div>
+<section id="feature" class="feature-section feature-style-5">
+  <div class="container">
+
+    <div class="row justify-content-center">
+      <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-8">
+        <div class="section-title text-center mb-60">
+          <h3 class="mb-15">Explore Our Courses</h3>
+          <p>Develop your skills with Dalil Training Academy.</p>
         </div>
-        <button (click)="filterBy('FS')" >Full Stack </button>
-         <button (click)="filterBy('QA')" >Quality Assurance </button>
-         <button (click)="filterBy('data')" >Data Science </button>
-         <button (click)="clearFilter()" >All Courses</button>
-
-        <div class="row">
-           
-         @for(item of filtedCourses|slice:0:3; track item.id) 
-         {
-            <!-- <p>index: {{$index}}</p> 
-            <p>first: {{$first}}</p> 
-            <p>last: {{$last}}</p> 
-            <p>even: {{$even}}</p> 
-           <p>odd : {{$odd}}</p> 
-           <p>count: {{$count}}</p>  -->
-          <div [ngStyle]="getCardStyle(item)" class="col-lg-4 col-md-6" [ngClass]="getCardClass(item)">
-            <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
-              <div class="icon">
-                <i class="lni lni-vector"></i>
-               
-                <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF"/>
-                </svg>   
-                     
-              </div>
-              <button (click)="goToCourseDetails(item.id)">View Details</button>
-                    <!-- <a [routerLink]="['/courses',item.id]">View Details</a>  -->
-              <div class="content">
-                <h5>{{item.name|titlecase|slice:0:7}}</h5>
-                <p>{{item.description|slice:0:24}}</p>
-                <p>status :{{item|status}}</p>
-
-                <button (click)="item.isActive = !item.isActive">Change Status </button>
-                <p>This course will start on {{item.startDate|date:'fullDate'|uppercase}}</p>
-                @let total = item.price *1.16; 
-                <p>{{item.price|currency:'USD' :'symbol':'1.2-2' }}</p>
-                <p>Price after Tax : {{total}}</p>
-                <p>Discount : {{item.discoun|percent}}</p>
-                <p>Total Revenue : {{totalRevenue|number:'2.2-3'}}</p>
-                @if(item.price>100)
-                {
-                  <p>Level : Premium Course</p>
-                }
-                @else if (item.price > 50) {
-                   <p>Level : Intermediate Course</p>
-                }
-                @else {
-                   <p>Level : Beginner Course</p>
-                }
-                
-              @switch (item.category) {
-                @case ('FS')
-                @case('Full')
-                 {
-                  <p>Category : Full Stack Development </p>
-                }
-                @case ('QA') {
-                  <p>Category : Quality Assurance</p>
-                }
-                @case ('data') {
-                  <p>Category: Data Science</p>
-                }
-                @default {
-                  <p>Category: General Course</p>
-                }
-
-              }
-              </div>
-            </div>
-          </div>
-           }
-        @empty {
-            <p>No courses available yet . </p>
-        }
-          <!-- <div class="col-lg-4 col-md-6">
-            <div class="single-feature wow fadeInUp" data-wow-delay=".4s">
-              <div class="icon">
-                <i class="lni lni-pallet"></i>
-                <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF"/>
-                  </svg> 
-              </div>
-              <div class="content">
-                <h5>Print Design</h5>
-                <p>Short description for the ones who look for something new.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="single-feature wow fadeInUp" data-wow-delay=".6s">
-              <div class="icon">
-                <i class="lni lni-stats-up"></i>
-                <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF"/>
-                  </svg> 
-              </div>
-              <div class="content">
-                <h5>Business Analysis</h5>
-                <p>Short description for the ones who look for something new.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
-              <div class="icon">
-                <i class="lni lni-code-alt"></i>
-                <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF"/>
-                  </svg> 
-              </div>
-              <div class="content">
-                <h5>Web Development</h5>
-                <p>Short description for the ones who look for something new.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="single-feature wow fadeInUp" data-wow-delay=".4s">
-              <div class="icon">
-                <i class="lni lni-lock"></i>
-                <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF"/>
-                  </svg> 
-              </div>
-              <div class="content">
-                <h5>Best Security</h5>
-                <p>Short description for the ones who look for something new.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <div class="single-feature wow fadeInUp" data-wow-delay=".6s">
-              <div class="icon">
-                <i class="lni lni-code"></i>
-                <svg width="110" height="72" viewBox="0 0 110 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z" fill="#EBF4FF"/>
-                  </svg> 
-              </div>
-              <div class="content">
-                <h5>Web Design</h5>
-                <p>Short description for the ones who look for something new.</p>
-              </div>
-            </div>
-          </div> -->
-        </div>
-
       </div>
- 
-    </section>
- 
+    </div>
+
+    <div class="row">
+
+      @for (item of courses(); track item.id) {
+
+        <div class="col-lg-4 col-md-6">
+       <app-course-card [course]="item" 
+       showPrice="true"
+       (viewDetails)="goToCourseDetails($event)"
+       ></app-course-card>
+        </div>
+
+      } @empty {
+        <p>No courses available yet.</p>
+      }
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,101 @@
+
+
+<!-- <button type="button" class="btn btn-primary" (click)="disableInstructor()">Disable Instructor</button>
+<pre> {{form.value| json}}</pre>
+<br>
+<pre>{{form.getRawValue()|json}}</pre> -->
+
+<!-- <p>Form Valid : 
+    {{form.valid}}
+</p>
+<p>Title Errors: {{form.controls.title.errors|json}}</p> -->
+
+
+
+
+<h2 mat-dialog-title>{{isEdit ? 'Edit Course' : 'Add new Course' }}</h2>
+<mat-dialog-content class="mat-typography">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input type="text"
+           class="form-control" formControlName="title"
+           >
+           @if(form.controls.title.invalid && form.controls.title.touched)
+           {
+                @if(form.controls.title.hasError('required'))
+        {
+            <small class="text-danger">Title is required</small>
+        }
+
+         @if(form.controls.title.hasError('minlength'))
+        {
+            <small class="text-danger">Title must be at least 3 char</small>
+        }
+
+            @if(form.controls.title.hasError('maxlength'))
+        {
+            <small class="text-danger">Title cannot exceed 200 char</small>
+        }
+
+        @if(form.controls.title.hasError('englishOnly'))
+        {
+             <small class="text-danger">Only English letters , number and spaces are allowed .</small>
+        }
+           }
+
+
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Price</label>
+    <input type="number"
+           class="form-control" formControlName="price"
+           >
+              @if(form.controls.price.invalid && form.controls.price.touched)
+           {
+                @if(form.controls.price.hasError('required'))
+        {
+            <small class="text-danger">price is required</small>
+        }
+
+         @if(form.controls.price.hasError('min'))
+        {
+            <small class="text-danger">price connot be negative</small>
+        }
+    }
+  </div>
+@if(!isEdit)
+{
+<mat-form-field>
+<mat-label>Instructor</mat-label>
+  <mat-select  formControlName="instructorId">
+    @for(item of instructors(); track item.id)
+    {
+        <mat-option [value] ="item.id">{{item.fullName}}</mat-option>
+    }
+   
+  </mat-select>
+  @if(form.controls.instructorId.invalid)
+  {
+    <mat-error>Please select an instructor</mat-error>
+  }
+</mat-form-field>
+  
+}
+
+
+
+
+<!-- <button class="btn btn-primary" (click)="setValue()">Set Value </button>
+<button class="btn btn-primary" (click)="patchValue()">Patch Value </button>
+<button class="btn btn-primary" (click)="restForm()">Rest </button> -->
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close>Cancel</button>
+  <button type="submit" matButton >{{isEdit ?'Update Course' : 'Save Course ' }} </button>
+</mat-dialog-actions>
+</form>
+
+</mat-dialog-content>
+

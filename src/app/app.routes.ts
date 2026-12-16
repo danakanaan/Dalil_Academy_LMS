@@ -1,12 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './Pages/home/home';
-import { ContactUs } from './Pages/contact-us/contact-us';
 import { NotFound } from './Pages/not-found/not-found';
-import { Courses } from './Pages/courses/courses';
-import { CourseDetails } from './Pages/course-details/course-details';
-import { Overview } from './Pages/course-details/overview/overview';
-import { Lessons } from './Pages/course-details/lessons/lessons';
-import { Reviews } from './Pages/course-details/reviews/reviews';
 
 
 export const routes: Routes = [
@@ -33,6 +27,12 @@ export const routes: Routes = [
 
     },
 
-    {path:'**' ,component:NotFound},
-   
+       {
+  path: 'admin',
+  loadChildren: () =>
+    import('./Pages/Admin/admin.routes')
+      .then(m => m.adminRoutes)
+},
+
+    {path:'**' ,component:NotFound}
 ];

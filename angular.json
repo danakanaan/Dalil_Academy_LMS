@@ -25,19 +25,24 @@
               }
             ],
             "styles": [
-              "public/assets/css/bootstrap-5.0.0-beta1.min.css", 
+              "src/material-theme.scss",
+              "public/assets/css/bootstrap-5.0.0-beta1.min.css",
               "public/assets/css/LineIcons.2.0.css",
               "public/assets/css/tiny-slider.css",
               "public/assets/css/animate.css",
-              "public/assets/css/lindy-uikit.css"
-             
+              "public/assets/css/lindy-uikit.css",
+              "public/admin/assets/css/styles.min.css"
             ],
             "scripts": [
-              "public/assets/js/bootstrap-5.0.0-beta1.min.js", 
-              "public/assets/js/tiny-slider.js", 
-              "public/assets/js/wow.min.js"
-            
-
+              "public/assets/js/bootstrap-5.0.0-beta1.min.js",
+              "public/assets/js/tiny-slider.js",
+              "public/assets/js/wow.min.js",
+              "public/admin/assets/libs/jquery/dist/jquery.min.js",
+              "public/admin/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js",
+              "public/admin/assets/js/sidebarmenu.js",
+              "public/admin/assets/js/app.min.js",
+              "public/admin/assets/libs/apexcharts/dist/apexcharts.min.js",
+              "public/admin/assets/libs/simplebar/dist/simplebar.js"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
@@ -67,7 +72,13 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
