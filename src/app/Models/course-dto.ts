@@ -4,4 +4,5 @@ export interface CourseDto
     title:string, 
     price:number, 
     instructorName:string 
+    imageUrl:string|null
 }

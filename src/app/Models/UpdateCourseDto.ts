@@ -1,4 +1,5 @@
 export interface UpdateCourseDto{
     title:string, 
-    price:number
+    price:number, 
+    imageUrl ?:string|null
 }

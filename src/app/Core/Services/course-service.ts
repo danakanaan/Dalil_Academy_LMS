@@ -108,5 +108,16 @@ updateCourse(id:number, course:UpdateCourseDto)
 {
     return this.http.put<void>(`${this.baseUrl}/${id}` ,course); 
 }
+deleteCourse(id:number)
+{
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+}
+
+uploadImage(file:File)
+{
+    const formData = new FormData(); 
+    formData.append('file', file); 
+     return this.http.post<{imageUrl:string}>(`${this.baseUrl}/upload-image`, formData); 
+}
 
 }

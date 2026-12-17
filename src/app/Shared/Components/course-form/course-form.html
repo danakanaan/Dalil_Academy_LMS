@@ -85,6 +85,17 @@
   
 }
 
+<div>
+  <label class="form-label">Course Image </label>
+  <input
+   class="form-control" 
+   type="file" 
+   accept=".jpg, .jpeg, .png , .webp"
+   (change)="onFileSelected($event)"
+   
+   >
+
+</div>
 
 
 
@@ -93,7 +104,7 @@
 <button class="btn btn-primary" (click)="restForm()">Rest </button> -->
 <mat-dialog-actions align="end">
   <button matButton mat-dialog-close>Cancel</button>
-  <button type="submit" matButton >{{isEdit ?'Update Course' : 'Save Course ' }} </button>
+  <button type="submit" mat-dialog-close matButton >{{isEdit ?'Update Course' : 'Save Course ' }} </button>
 </mat-dialog-actions>
 </form>
 
